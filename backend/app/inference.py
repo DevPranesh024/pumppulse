@@ -51,7 +51,7 @@ class Predictor:
 
 
 predictor: Predictor | None = None
-load_error: str | None = None
+load_error: str | None = "Model is still loading, try again in a minute"
 
 
 def load_predictor(model_path: str) -> None:
@@ -60,8 +60,9 @@ def load_predictor(model_path: str) -> None:
         load_error = f"Model file not found at {model_path}"
         return
     try:
-        predictor = Predictor(model_path)
-        load_error = None
-        predictor.warm_up()
+        loaded = Predictor(model_path)
+        loaded.warm_up()
+        # Only publish the predictor once it is fully ready, so no request sees a half-loaded model.
+        predictor, load_error = loaded, None
     except Exception as exc:  # report the problem through /api/health instead of crashing
         load_error = f"Failed to load model: {exc}"

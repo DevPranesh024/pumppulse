@@ -12,6 +12,7 @@ export default function Upload() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [modelReady, setModelReady] = useState(null)
+  const [modelError, setModelError] = useState('')
   const previewUrl = useMemo(() => (file ? URL.createObjectURL(file) : null), [file])
   useEffect(() => () => previewUrl && URL.revokeObjectURL(previewUrl), [previewUrl])
 
@@ -20,7 +21,9 @@ export default function Upload() {
       setPumps(list)
       if (list.length) setPumpId(String(list[0].id))
     }).catch((e) => setError(e.message))
-    api.health().then((h) => setModelReady(h.model_loaded)).catch(() => setModelReady(false))
+    api.health()
+      .then((h) => { setModelReady(h.model_loaded); setModelError(h.model_error) })
+      .catch(() => setModelReady(false))
   }, [])
 
   const pickFile = (f) => {
@@ -51,7 +54,9 @@ export default function Upload() {
   return (
     <form className="card form narrow" onSubmit={submit}>
       <h1>Analyse a recording</h1>
-      {modelReady === false && <div className="alert-box error">The model is not loaded on the server, so analysis is unavailable.</div>}
+      {modelReady === false && (
+        <div className="alert-box error">{modelError || 'The analysis server is unavailable.'} Reload this page to check again.</div>
+      )}
       {error && <div className="alert-box error">{error}</div>}
 
       <label>Pump

@@ -14,6 +14,8 @@ TOKEN_HOURS = int(os.getenv("TOKEN_HOURS", "24"))
 # Comma-separated list of frontend URLs allowed to call the API.
 CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()]
 
-MAX_UPLOAD_MB = float(os.getenv("MAX_UPLOAD_MB", "20"))
+LOAD_MODEL_IN_BACKGROUND = os.getenv("LOAD_MODEL_IN_BACKGROUND", "1") == "1"
+
+MAX_UPLOAD_MB =float(os.getenv("MAX_UPLOAD_MB", "20"))
 MIN_AUDIO_SECONDS = 1.0
 ALLOWED_EXTENSIONS = {".wav"}

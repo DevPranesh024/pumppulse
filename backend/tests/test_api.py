@@ -19,6 +19,7 @@ import torch
 TMP = Path(tempfile.mkdtemp())
 os.environ["DATABASE_PATH"] = str(TMP / "test.db")
 os.environ["MODEL_PATH"] = str(TMP / "untrained_test_model.pt")
+os.environ["LOAD_MODEL_IN_BACKGROUND"] = "0"  # tests need the model ready before the first request
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.model_def import PumpCNN  # noqa: E402
