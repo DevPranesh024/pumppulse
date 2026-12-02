@@ -1,0 +1,180 @@
+[02:54:39] === dataset ===
+[02:54:39] Checking MD5 of the zip ...
+[02:54:55] MD5 a09ba6060c10fc09cd4c8770213b0b9f (expected a09ba6060c10fc09cd4c8770213b0b9f)
+[02:54:55] Extracting ...
+label       abnormal  normal   All
+machine_id                        
+id_00            143    1006  1149
+id_02            111    1005  1116
+id_04            100     702   802
+id_06            102    1036  1138
+All              456    3749  4205
+{
+  "total_files": 4205,
+  "unknown_id_or_label": 0,
+  "sample_rates": {
+    "16000": 4205
+  },
+  "channels": {
+    "8": 4205
+  },
+  "durations_s": {
+    "10.0": 4205
+  },
+  "total_hours": 11.68
+}
+[02:57:37] Dataset step done.
+[02:57:37] === features ===
+label             abnormal  normal   All
+split machine_id                        
+test  id_00             21     151   172
+      id_02             16     151   167
+      id_04             15     106   121
+      id_06             15     156   171
+train id_00            100     704   804
+      id_02             78     703   781
+      id_04             70     491   561
+      id_06             72     725   797
+val   id_00             22     151   173
+      id_02             17     151   168
+      id_04             15     105   120
+      id_06             15     155   170
+All                    456    3749  4205
+log-Mel:   0%|          | 0/4205 [00:00<?, ?it/s]log-Mel:  14%|█▍        | 596/4205 [00:10<01:00, 59.60it/s]log-Mel:  14%|█▍        | 596/4205 [00:20<01:00, 59.60it/s]log-Mel:  30%|███       | 1269/4205 [00:20<00:45, 64.08it/s]log-Mel:  47%|████▋     | 1982/4205 [00:30<00:32, 67.37it/s]log-Mel:  65%|██████▍   | 2721/4205 [00:40<00:21, 69.94it/s]log-Mel:  65%|██████▍   | 2721/4205 [00:50<00:21, 69.94it/s]log-Mel:  82%|████████▏ | 3446/4205 [00:50<00:10, 70.82it/s]log-Mel:  82%|████████▏ | 3446/4205 [01:00<00:10, 70.82it/s]log-Mel: 100%|█████████▉| 4197/4205 [01:00<00:00, 72.22it/s]log-Mel: 100%|██████████| 4205/4205 [01:00<00:00, 69.79it/s]
+[02:58:38] Saved features (4205, 64, 313)
+[02:58:39] Copied 16 test-set demo clips to C:\Users\Dev Pranesh\OneDrive\Desktop\pumppulse\demo_samples
+[02:58:39] === cnn ===
+[02:58:40] Train/val/test 2943/631/631 | abnormal ratio (train) 0.109 | mean -35.510 std 8.426
+[02:58:40] PumpCNN parameters: 97761
+[02:58:53] Epoch  1 | train loss 0.6463 acc 0.861 | val loss 0.4398 acc 0.913 | 11s
+[02:59:04] Epoch  2 | train loss 0.3097 acc 0.955 | val loss 0.3358 acc 0.906 | 11s
+[02:59:15] Epoch  3 | train loss 0.2329 acc 0.964 | val loss 0.4274 acc 0.854 | 10s
+[02:59:25] Epoch  4 | train loss 0.1914 acc 0.975 | val loss 0.3974 acc 0.983 | 10s
+[02:59:35] Epoch  5 | train loss 0.1274 acc 0.979 | val loss 0.1883 acc 0.987 | 10s
+[02:59:46] Epoch  6 | train loss 0.1117 acc 0.988 | val loss 0.1897 acc 0.935 | 11s
+[02:59:56] Epoch  7 | train loss 0.0612 acc 0.992 | val loss 0.0982 acc 0.984 | 10s
+[03:00:07] Epoch  8 | train loss 0.1101 acc 0.980 | val loss 0.1329 acc 0.994 | 10s
+[03:00:17] Epoch  9 | train loss 0.0708 acc 0.991 | val loss 0.0706 acc 0.994 | 10s
+[03:00:27] Epoch 10 | train loss 0.0356 acc 0.996 | val loss 0.0533 acc 0.997 | 10s
+[03:00:38] Epoch 11 | train loss 0.0354 acc 0.995 | val loss 0.0482 acc 0.998 | 11s
+[03:00:49] Epoch 12 | train loss 0.0162 acc 0.998 | val loss 0.0973 acc 0.994 | 11s
+[03:00:59] Epoch 13 | train loss 0.0273 acc 0.996 | val loss 0.0748 acc 0.995 | 10s
+[03:01:10] Epoch 14 | train loss 0.0406 acc 0.994 | val loss 0.2174 acc 0.949 | 10s
+[03:01:20] Epoch 15 | train loss 0.0688 acc 0.988 | val loss 0.2779 acc 0.983 | 10s
+[03:01:31] Epoch 16 | train loss 0.0668 acc 0.989 | val loss 0.1027 acc 0.992 | 11s
+[03:01:42] Epoch 17 | train loss 0.0205 acc 0.998 | val loss 0.0974 acc 0.968 | 11s
+[03:01:42] Early stopping.
+[03:01:43] Threshold 0.34 (validation F1 0.9927)
+{
+  "model": "PumpCNN",
+  "threshold": 0.34,
+  "test_size": 631,
+  "accuracy": 0.993660855784469,
+  "precision": 0.9565217391304348,
+  "recall": 0.9850746268656716,
+  "f1": 0.9705882352941176,
+  "roc_auc": 0.9991002434635333,
+  "confusion_matrix": [
+    [
+      561,
+      3
+    ],
+    [
+      1,
+      66
+    ]
+  ],
+  "validation_f1": 0.9927007299270073,
+  "epochs_trained": 17
+}
+              precision    recall  f1-score   support
+
+      normal       1.00      0.99      1.00       564
+    abnormal       0.96      0.99      0.97        67
+
+    accuracy                           0.99       631
+   macro avg       0.98      0.99      0.98       631
+weighted avg       0.99      0.99      0.99       631
+
+            clips  accuracy
+machine_id                 
+id_00         172    0.9826
+id_02         167    0.9940
+id_04         121    1.0000
+id_06         171    1.0000
+Incorrect predictions:
+                             path  true  pred  prob_abnormal machine_id  correct
+pump/id_00/abnormal/00000137.wav     1     0         0.0215      id_00    False
+  pump/id_00/normal/00000021.wav     0     1         0.6000      id_00    False
+  pump/id_00/normal/00000111.wav     0     1         0.4476      id_00    False
+  pump/id_02/normal/00000295.wav     0     1         0.5552      id_02    False
+[03:01:44] CPU inference (model only): 2.96 ms/clip
+[03:01:44] Saved C:\Users\Dev Pranesh\OneDrive\Desktop\pumppulse\backend\model\pumppulse_cnn.pt (395 KB)
+[03:01:44] === autoencoder ===
+[03:01:45] Autoencoder parameters: 64881 | normal training clips 2623
+[03:01:50] AE epoch  1 | train 0.2739 | val(normal) 0.1461 | 5s
+[03:01:55] AE epoch  2 | train 0.1388 | val(normal) 0.1151 | 5s
+[03:01:59] AE epoch  3 | train 0.1128 | val(normal) 0.1065 | 4s
+[03:02:04] AE epoch  4 | train 0.1025 | val(normal) 0.0906 | 5s
+[03:02:09] AE epoch  5 | train 0.0925 | val(normal) 0.0820 | 5s
+[03:02:13] AE epoch  6 | train 0.0867 | val(normal) 0.0779 | 5s
+[03:02:18] AE epoch  7 | train 0.0804 | val(normal) 0.0772 | 5s
+[03:02:23] AE epoch  8 | train 0.0770 | val(normal) 0.0678 | 5s
+[03:02:27] AE epoch  9 | train 0.0719 | val(normal) 0.0768 | 5s
+[03:02:32] AE epoch 10 | train 0.0708 | val(normal) 0.0646 | 5s
+[03:02:37] AE epoch 11 | train 0.0675 | val(normal) 0.0604 | 5s
+[03:02:41] AE epoch 12 | train 0.0669 | val(normal) 0.0592 | 5s
+[03:02:46] AE epoch 13 | train 0.0617 | val(normal) 0.0546 | 5s
+[03:02:51] AE epoch 14 | train 0.0595 | val(normal) 0.0544 | 4s
+[03:02:55] AE epoch 15 | train 0.0566 | val(normal) 0.0512 | 4s
+[03:02:59] AE epoch 16 | train 0.0566 | val(normal) 0.0510 | 4s
+[03:03:03] AE epoch 17 | train 0.0554 | val(normal) 0.0468 | 4s
+[03:03:08] AE epoch 18 | train 0.0542 | val(normal) 0.0480 | 4s
+[03:03:12] AE epoch 19 | train 0.0525 | val(normal) 0.0458 | 4s
+[03:03:17] AE epoch 20 | train 0.0498 | val(normal) 0.0431 | 5s
+[03:03:21] AE epoch 21 | train 0.0493 | val(normal) 0.0434 | 4s
+[03:03:25] AE epoch 22 | train 0.0488 | val(normal) 0.0428 | 4s
+[03:03:30] AE epoch 23 | train 0.0478 | val(normal) 0.0412 | 4s
+[03:03:34] AE epoch 24 | train 0.0494 | val(normal) 0.0422 | 4s
+[03:03:39] AE epoch 25 | train 0.0458 | val(normal) 0.0400 | 5s
+[03:03:43] AE epoch 26 | train 0.0458 | val(normal) 0.0397 | 5s
+[03:03:49] AE epoch 27 | train 0.0444 | val(normal) 0.0388 | 5s
+[03:03:55] AE epoch 28 | train 0.0450 | val(normal) 0.0392 | 6s
+[03:04:00] AE epoch 29 | train 0.0431 | val(normal) 0.0422 | 5s
+[03:04:04] AE epoch 30 | train 0.0413 | val(normal) 0.0370 | 5s
+[03:04:10] AE epoch 31 | train 0.0418 | val(normal) 0.0368 | 6s
+[03:04:15] AE epoch 32 | train 0.0419 | val(normal) 0.0367 | 5s
+[03:04:20] AE epoch 33 | train 0.0398 | val(normal) 0.0357 | 4s
+[03:04:24] AE epoch 34 | train 0.0395 | val(normal) 0.0342 | 4s
+[03:04:29] AE epoch 35 | train 0.0389 | val(normal) 0.0370 | 5s
+[03:04:33] AE epoch 36 | train 0.0378 | val(normal) 0.0331 | 4s
+[03:04:37] AE epoch 37 | train 0.0382 | val(normal) 0.0357 | 4s
+[03:04:42] AE epoch 38 | train 0.0375 | val(normal) 0.0319 | 5s
+[03:04:46] AE epoch 39 | train 0.0358 | val(normal) 0.0325 | 4s
+[03:04:51] AE epoch 40 | train 0.0388 | val(normal) 0.0331 | 4s
+{
+  "model": "PumpAutoencoder",
+  "threshold": 0.039876356720924384,
+  "test_size": 631,
+  "accuracy": 0.8938193343898574,
+  "precision": 0.5,
+  "recall": 0.22388059701492538,
+  "f1": 0.30927835051546393,
+  "roc_auc": 0.589340531385625,
+  "confusion_matrix": [
+    [
+      549,
+      15
+    ],
+    [
+      52,
+      15
+    ]
+  ],
+  "validation_f1": 0.3368421052631579,
+  "epochs_trained": 40
+}
+                        model  accuracy  precision  recall     f1  roc_auc
+  CNN classifier (supervised)    0.9937     0.9565  0.9851 0.9706   0.9991
+CNN autoencoder (normal-only)    0.8938     0.5000  0.2239 0.3093   0.5893
+[03:04:52] Autoencoder step done.

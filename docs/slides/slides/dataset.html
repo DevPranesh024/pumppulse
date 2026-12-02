@@ -1,0 +1,26 @@
+<section id="dataset">
+<p class="eyebrow">Dataset</p>
+<h2>4205 real pump recordings from MIMII</h2>
+<div class="cols">
+<div class="col">
+<table>
+<tr><th style="width:34%">Pump model</th><th>Normal</th><th>Abnormal</th></tr>
+<tr><td>id_00</td><td>1006</td><td>143</td></tr>
+<tr><td>id_02</td><td>1005</td><td>111</td></tr>
+<tr><td>id_04</td><td>702</td><td>100</td></tr>
+<tr><td>id_06</td><td>1036</td><td>102</td></tr>
+<tr><td>All</td><td>3749</td><td>456</td></tr>
+</table>
+</div>
+<div class="col">
+<ul>
+<li>Hitachi MIMII dataset, 6 dB file (7.7 GB), checksum verified</li>
+<li>16 kHz, 8 microphones, 10 s per clip; we use channel 0</li>
+<li>Log-Mel spectrogram: 64 bands × 313 frames</li>
+<li>Split 70 / 15 / 15, stratified by pump and label</li>
+<li>Abnormal clips are 10.8%, so faults are weighted ×8.2 in training</li>
+</ul>
+</div>
+</div>
+<aside>Member 1. Counts were taken from the extracted files, not the paper. The test set (631 clips) was used once, at the end. Licence: CC BY-SA 4.0, cited in the report.</aside>
+</section>

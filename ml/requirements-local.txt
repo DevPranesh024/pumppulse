@@ -1,0 +1,5 @@
+# Extra packages for running ml/run_local.py on your own computer (on top of backend/requirements.txt)
+pandas
+scikit-learn
+matplotlib
+tqdm

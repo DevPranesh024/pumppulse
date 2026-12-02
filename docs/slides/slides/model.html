@@ -1,0 +1,16 @@
+<section id="model">
+<p class="eyebrow">Model</p>
+<h2>A small CNN reads the spectrogram like an image</h2>
+<div class="flow">
+<div class="step"><h3>Record</h3><p>Channel 0, padded or cut to 10 s</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="step"><h3>Spectrogram</h3><p>Log-Mel, 64 × 313, standardised</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="step"><h3>4 conv blocks</h3><p>16 → 128 filters, pooling, dropout</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="step on"><h3>Decision</h3><p>P(abnormal) above 0.34 means abnormal</p></div>
+</div>
+<div class="spacer"></div>
+<p>97,761 parameters · weighted cross-entropy · Adam, learning rate 0.001 · early stopping kept epoch 11 of 17 · threshold chosen on validation F1, never on test data</p>
+<aside>Member 1. Why a CNN: faults are local time–frequency patterns, and convolutions find them wherever they occur. Small on purpose: trains in about 3 minutes on a laptop CPU and runs on free hosting.</aside>
+</section>

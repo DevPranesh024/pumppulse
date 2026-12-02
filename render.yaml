@@ -1,0 +1,19 @@
+# Render Blueprint for the PumpPulse backend (free web service, native Python, no Docker).
+# Render reads this file when you choose New > Blueprint and pick this repository.
+services:
+  - type: web
+    name: pumppulse-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: SECRET_KEY
+        generateValue: true
+      # Set this in the dashboard to your Netlify URL, e.g. https://pumppulse-cds301.netlify.app
+      - key: CORS_ORIGINS
+        sync: false

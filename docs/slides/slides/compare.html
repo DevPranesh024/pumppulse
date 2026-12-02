@@ -1,0 +1,15 @@
+<section id="compare">
+<p class="eyebrow">Errors and comparison</p>
+<h2>Labelled faults beat a normal-only autoencoder</h2>
+<table>
+<tr><th style="width:34%">Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr>
+<tr><td>CNN classifier</td><td>0.994</td><td>0.957</td><td>0.985</td><td>0.971</td><td>0.999</td></tr>
+<tr><td>CNN autoencoder</td><td>0.894</td><td>0.500</td><td>0.224</td><td>0.309</td><td>0.589</td></tr>
+</table>
+<div class="spacer"></div>
+<div class="cols">
+<div class="col"><h3>CNN errors</h3><p>4 of 631, all on pumps id_00 and id_02: one missed fault (P = 0.02) and three false alarms just above the threshold (P 0.45 to 0.60).</p></div>
+<div class="col"><h3>Autoencoder</h3><p>One model for all four pumps rebuilt faulty sounds almost as well as normal ones. Next: one model per pump, as the MIMII baseline does.</p></div>
+</div>
+<aside>Member 1. The autoencoder needs no fault examples, which is why it is still worth improving for customers whose pumps have never failed on record.</aside>
+</section>

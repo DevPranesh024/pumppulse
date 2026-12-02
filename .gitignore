@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+backend/*.db
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Data (too large for git; lives on Google Drive)
+*.zip
+*.npz
+data/
+
+# Local editor/agent settings
+.claude/

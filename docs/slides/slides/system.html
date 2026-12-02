@@ -1,0 +1,14 @@
+<section id="system" class="soft">
+<p class="eyebrow">System</p>
+<h2>From upload to alert in under 40 ms</h2>
+<div class="flow">
+<div class="step"><h3>React web app</h3><p>Vercel. Login, pumps, upload, result, history, alerts</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="step on"><h3>FastAPI backend</h3><p>Hugging Face Space. Checks the file, builds the spectrogram, runs the CNN</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="step"><h3>SQLite</h3><p>Users, pumps, predictions, alerts; alert raised when abnormal</p></div>
+</div>
+<div class="spacer"></div>
+<p>The backend imports the same preprocessing code as training, and the model file stores its settings, so live features match training exactly.</p>
+<aside>Member 2. Security: salted password hashes, signed login tokens, each user sees only their own pumps. Uploads must be WAV, up to 20 MB, at least 1 second. If the model is missing, the API says so instead of guessing.</aside>
+</section>
